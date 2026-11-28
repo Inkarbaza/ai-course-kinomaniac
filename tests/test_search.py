@@ -137,7 +137,6 @@ def test_pick_big_alien_id_rejected():
     assert row["mode"] == "big"
 
 
-@pytest.mark.xfail(strict=True, reason="статуса clarify ещё нет")
 def test_pick_big_clarify(capsys):
     """Уточнение работает и на большом каталоге: clarify, фильмов нет."""
     client = FakeClient(answer(status="clarify"))

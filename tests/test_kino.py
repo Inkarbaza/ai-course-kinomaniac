@@ -162,7 +162,6 @@ def test_no_match():
     assert journal()[-1]["outcome"] == "no_match"
 
 
-@pytest.mark.xfail(strict=True, reason="статуса clarify ещё нет")
 def test_clarify_returns_no_films(capsys):
     """Запрос «посоветуй фильм» ничего не говорит о желании: модель уточняет.
 

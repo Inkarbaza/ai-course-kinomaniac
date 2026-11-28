@@ -10,7 +10,8 @@
 доля пройденных запросов, нарушения условий (фильмы из каталога, которые модель
 назвала вопреки фильтрам), чужие id, секунды на запрос и цена.
 
-Запрос с ожиданием пройден, если:
+Запрос с ожиданием не пройден, если вместо фильмов пришёл уточняющий вопрос
+(clarify). Иначе он пройден, если:
 - ожидался no_match, и исход no_match;
 - есть must: исход ok и в ответе хотя бы один фильм из must;
 - есть conditions (поля Filters): исход ok и каждый показанный фильм
@@ -52,6 +53,9 @@ def passed(expect, outcome, ids, films=()):
     if not expect:
         return None
     shown = {str(i) for i in ids}
+    if outcome == "clarify":
+        # вопрос вместо ответа: человек фильма не получил
+        return False
     if expect.get("no_match"):
         return outcome == "no_match"
     if expect.get("must") and not (outcome == "ok"

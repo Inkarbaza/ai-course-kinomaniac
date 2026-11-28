@@ -1,7 +1,5 @@
 """Правила, по которым check.py засчитывает запрос."""
 
-import pytest
-
 import check
 
 FILMS = [
@@ -28,7 +26,6 @@ def test_conditions_need_ok_outcome():
     assert check.passed(SHORT_COMEDY, "no_match", [], FILMS) is False
 
 
-@pytest.mark.xfail(strict=True, reason="clarify с одним forbid пока засчитывается")
 def test_clarify_not_counted_as_pass():
     """Уточняющий вопрос вместо фильмов: запрос с ожиданием не пройден.
 
