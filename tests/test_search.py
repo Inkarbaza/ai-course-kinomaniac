@@ -137,6 +137,14 @@ def test_pick_big_alien_id_rejected():
     assert row["mode"] == "big"
 
 
+@pytest.mark.xfail(strict=True, reason="статуса clarify ещё нет")
+def test_pick_big_clarify(capsys):
+    """Уточнение работает и на большом каталоге: clarify, фильмов нет."""
+    client = FakeClient(answer(status="clarify"))
+    assert kino.pick_big(client, "m", "что посмотреть?", FILMS) == ("clarify", [])
+    assert "Уточните" in capsys.readouterr().out
+
+
 def test_pick_all_sends_whole_catalog():
     """Вариант для сравнения: весь каталог в промпте, без разбора условий."""
     client = FakeClient(answer("a-5"))

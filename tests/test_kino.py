@@ -162,6 +162,21 @@ def test_no_match():
     assert journal()[-1]["outcome"] == "no_match"
 
 
+@pytest.mark.xfail(strict=True, reason="статуса clarify ещё нет")
+def test_clarify_returns_no_films(capsys):
+    """Запрос «посоветуй фильм» ничего не говорит о желании: модель уточняет.
+
+    Ожидаем: исход clarify, фильмов нет, вопрос модели напечатан, в журнале
+    строка с исходом clarify.
+    """
+    question = "Какое настроение: посмеяться, погрустить или пощекотать нервы?"
+    reply = completion(kino.Choice(status="clarify", reason=question, picks=[]))
+    outcome, ids = kino.pick(FakeClient(reply), "m", "посоветуй фильм", FILMS)
+    assert (outcome, ids) == ("clarify", [])
+    assert question in capsys.readouterr().out
+    assert journal()[-1]["outcome"] == "clarify"
+
+
 def test_refusal():
     """Модель отказалась отвечать (поле refusal): исход refusal, фильмов нет."""
     client = FakeClient(completion(refusal="Не могу."))
