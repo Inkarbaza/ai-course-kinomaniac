@@ -142,10 +142,13 @@ class Dialogue:
     def reset(self):
         self.shown, self.excluded, self.last_shown = set(), set(), []
         self.last_query = self.pending = self.asked = None
+        # последний ответ показал фильмы: бот ставит под ним кнопку «Ещё варианты»
+        self.found = False
 
     def handle(self, text):
         """Ответ бота на одно сообщение пользователя."""
         text = text.strip()
+        self.found = False
         if MORE.fullmatch(norm(text).strip(" .!?")):
             return self.more()
         turn = None
@@ -157,6 +160,8 @@ class Dialogue:
         return self.by_turn(text, turn)
 
     def more(self):
+        """«Ещё»: тот же запрос, без уже показанных фильмов."""
+        self.found = False
         return self.run(self.last_query) if self.last_query else HINT
 
     # ---------- разбор моделью, проверка кодом ----------
@@ -269,6 +274,7 @@ class Dialogue:
         if outcome == "clarify":
             self.pending, self.asked = query, reply
         elif outcome == "ok":
+            self.found = True
             self.last_query = query
             self.last_shown = [self.by_id[str(i)] for i in ids]
             self.shown |= {str(i) for i in ids}

@@ -238,3 +238,16 @@ def test_read_turn_prompt_and_journal(tmp_path, monkeypatch):
     assert "1. Брат (1997)" in prompt and "2. Брат 2 (2000)" in prompt
     row = json.loads((tmp_path / "calls.jsonl").read_text(encoding="utf-8"))
     assert row["step"] == "dialog"
+
+
+def test_found_flag_for_button():
+    """Флаг found (кнопка «Ещё варианты») стоит только после ответа с фильмами."""
+    chat, fake = talk(ok("d-3"), ("no_match", [], "ничего нет"), ok("d-4"))
+    chat.handle("кино на вечер")
+    assert chat.found
+    chat.handle("уже смотрел Брат")
+    assert not chat.found
+    chat.handle("мультфильм 2031 года")
+    assert not chat.found
+    chat.more()
+    assert chat.found

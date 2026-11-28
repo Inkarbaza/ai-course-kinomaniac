@@ -17,24 +17,23 @@ import threading
 
 import openai
 from dotenv import load_dotenv
-from telegram import Update
+from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.constants import ChatAction
-from telegram.ext import (Application, CommandHandler, ContextTypes,
-                          MessageHandler, filters)
+from telegram.ext import (Application, CallbackQueryHandler, CommandHandler,
+                          ContextTypes, MessageHandler, filters)
 
 import dialog
 import kino
 
-HELLO = """Привет! Я подбираю фильмы из своего каталога (1154 фильма).
+HELLO = """Привет! Я помогу выбрать фильм на вечер 🎬
 
-Напишите, что хотите посмотреть, по-русски или по-казахски:
-• «комедия для вечера с друзьями, без ужасов»
-• «что посмотреть с мамой на казахском, до двух часов»
-• «қазақша отбасылық фильм»
+Напишите, что хочется посмотреть, своими словами, по-русски или по-казахски.
+Под ответом будет кнопка «Ещё варианты». Если фильм уже видели, просто скажите, \
+и я его больше не предложу.
 
-«ещё» покажет другие фильмы по тому же запросу.
-«второй уже смотрела» или «Күлпәшті көрдім» уберёт фильм до конца разговора.
-/reset начнёт разговор заново."""
+/reset начать заново"""
+MORE_BUTTON = InlineKeyboardMarkup(
+    [[InlineKeyboardButton("Ещё варианты", callback_data="more")]])
 
 # Подбор печатает ответ в stdout, а перехват stdout общий на весь процесс:
 # подборы идут по одному. Локальная модель всё равно отвечает по очереди.
@@ -60,9 +59,9 @@ def conversation(context):
     return context.chat_data["dialogue"]
 
 
-def answer(chat, text):
+def locked(step, *args):
     with LOCK:
-        return chat.handle(text)
+        return step(*args)
 
 
 async def typing(bot, chat_id, done):
@@ -82,20 +81,36 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def reset(update: Update, context: ContextTypes.DEFAULT_TYPE):
     conversation(context).reset()
-    await update.message.reply_text("Начнём заново: показанные и исключённые "
-                                    "фильмы забыты. Что хотите посмотреть?")
+    await update.message.reply_text("Начнём сначала. Что хотите посмотреть?")
 
 
-async def message(update: Update, context: ContextTypes.DEFAULT_TYPE):
+async def respond(update, context, step, *args):
+    """Подбор в отдельном потоке со значком «печатает…»; под ответом с
+    фильмами кнопка «Ещё варианты»."""
+    chat = conversation(context)
     done = asyncio.Event()
     indicator = asyncio.create_task(typing(context.bot, update.effective_chat.id, done))
     try:
-        reply = await asyncio.to_thread(answer, conversation(context),
-                                        update.message.text)
+        reply = await asyncio.to_thread(locked, step, *args)
     finally:
         done.set()
         await indicator
-    await update.message.reply_text(reply[:LIMIT])
+    await update.effective_chat.send_message(
+        reply[:LIMIT], reply_markup=MORE_BUTTON if chat.found else None)
+
+
+async def message(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    chat = conversation(context)
+    await respond(update, context, chat.handle, update.message.text)
+
+
+async def more(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Нажата кнопка «Ещё варианты»: то же, что сообщение «ещё»."""
+    query = update.callback_query
+    await query.answer()
+    # кнопка остаётся только под последним ответом
+    await query.edit_message_reply_markup(reply_markup=None)
+    await respond(update, context, conversation(context).more)
 
 
 def main():
@@ -117,6 +132,7 @@ def main():
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("reset", reset))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, message))
+    app.add_handler(CallbackQueryHandler(more, pattern="^more$"))
     print(f"Бот запущен, модель {model}. Остановка: Ctrl+C")
     app.run_polling()
 
