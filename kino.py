@@ -42,8 +42,11 @@ OPTIONS = {"reasoning_effort": "none", "max_completion_tokens": LIMIT}
 MODELS = {
     "gpt-6-luna": {"price": (0.10, 0.50), "options": OPTIONS},
     "gpt-6-astra": {"price": (10.00, 50.00), "options": OPTIONS},
+    # У Gemini нет reasoning_effort="none", самое низкое значение minimal
     "gemini-3.5-flash-lite": {"url": GEMINI_URL, "key": "GEMINI_API_KEY",
-                              "price": (0.30, 2.50), "options": OPTIONS},
+                              "price": (0.30, 2.50),
+                              "options": {"reasoning_effort": "minimal",
+                                          "max_completion_tokens": LIMIT}},
     LOCAL_MODEL: {"url": LOCAL_URL, "price": (0, 0), "options": OPTIONS},
 }
 PRICE = {name: spec["price"] for name, spec in MODELS.items()}
