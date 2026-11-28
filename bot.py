@@ -33,7 +33,7 @@ HELLO = """Привет! Я подбираю фильмы из своего ка
 • «қазақша отбасылық фильм»
 
 «ещё» покажет другие фильмы по тому же запросу.
-«уже смотрел Брат» уберёт фильм до конца разговора.
+«второй уже смотрела» или «Күлпәшті көрдім» уберёт фильм до конца разговора.
 /reset начнёт разговор заново."""
 
 # Подбор печатает ответ в stdout, а перехват stdout общий на весь процесс:
@@ -55,7 +55,8 @@ def conversation(context):
     if "dialogue" not in context.chat_data:
         data = context.bot_data
         context.chat_data["dialogue"] = dialog.Dialogue(
-            data["client"], data["model"], data["films"])
+            data["client"], data["model"], data["films"],
+            understand=dialog.read_turn)
     return context.chat_data["dialogue"]
 
 

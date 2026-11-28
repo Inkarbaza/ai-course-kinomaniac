@@ -21,9 +21,10 @@ SCRIPT = [
     "посоветуй фильм",
     "хочется посмеяться, что-нибудь до полутора часов",
     "ещё",
+    "второй уже смотрела",
     "уже смотрел Джентльмены удачи",
     "қазақша отбасылық фильм",
-    "ещё",
+    "Күлпәшті көрдім, тағы бірдеңе ұсыншы",
 ]
 
 
@@ -36,7 +37,7 @@ def main():
         print(error)
         return
     films = json.loads(kino.BIG_CATALOG.read_text(encoding="utf-8"))
-    chat = dialog.Dialogue(client, model, films)
+    chat = dialog.Dialogue(client, model, films, understand=dialog.read_turn)
     print(f"Модель {model}\n")
     total = 0
     for text in SCRIPT:

@@ -145,8 +145,6 @@ def test_reset_clears_exclusions():
 
 # ---------- разбор реплики моделью: модель понимает, код сверяет ----------
 
-LATER = pytest.mark.xfail(strict=True, reason="разбора реплики моделью ещё нет")
-
 
 class FakeUnderstand:
     """Разбор-заглушка: отдаёт готовый Turn и запоминает, что ему показали."""
@@ -172,7 +170,6 @@ def turn(**fields):
                           "query": None, **fields})
 
 
-@LATER
 def test_watched_by_number():
     """«Второй уже смотрела» после ответа из трёх фильмов: исключён второй."""
     understand = FakeUnderstand(turn(query="кино на вечер"),
@@ -185,7 +182,6 @@ def test_watched_by_number():
     assert understand.calls[1]["shown"] == ["d-3", "d-4", "d-5"]
 
 
-@LATER
 def test_number_out_of_list():
     """Модель назвала номер 7, а показано три фильма: ничего не исключено."""
     understand = FakeUnderstand(turn(query="кино"), turn(watched_numbers=[7]))
@@ -195,7 +191,6 @@ def test_number_out_of_list():
     assert chat.excluded == set()
 
 
-@LATER
 def test_watched_title_with_typo():
     """«Тюльпанн» с опечаткой: код находит «Тюльпан» по близкому названию."""
     chat, fake = smart(FakeUnderstand(turn(watched_titles=["Тюльпанн"])))
@@ -203,7 +198,6 @@ def test_watched_title_with_typo():
     assert chat.excluded == {"d-5"}
 
 
-@LATER
 def test_model_title_not_in_catalog():
     """Модель вернула название, которого нет в каталоге: бот так и отвечает."""
     chat, fake = smart(FakeUnderstand(turn(watched_titles=["Аватар"])))
@@ -211,7 +205,6 @@ def test_model_title_not_in_catalog():
     assert chat.excluded == set()
 
 
-@LATER
 def test_watched_number_and_query():
     """Исключение по номеру и новый запрос в одном сообщении: подбор сразу."""
     understand = FakeUnderstand(turn(query="кино"),
@@ -223,7 +216,6 @@ def test_watched_number_and_query():
     assert "d-1" not in fake.calls[1]["ids"]
 
 
-@LATER
 def test_rules_when_model_fails():
     """Разбор моделью не удался (None): сообщение разбирают правила."""
     chat, fake = smart(FakeUnderstand(None))
@@ -231,7 +223,6 @@ def test_rules_when_model_fails():
     assert chat.excluded == {"d-1"}
 
 
-@LATER
 def test_read_turn_prompt_and_journal(tmp_path, monkeypatch):
     """В промпте сообщение и пронумерованный показанный список, в журнале step dialog."""
     import json
