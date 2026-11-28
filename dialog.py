@@ -18,8 +18,12 @@ import kino
 
 # «ещё», «еще варианты», «тағы»: повторить последний запрос
 MORE = re.compile(r"(давай |покажи )?(еще|тағы)( (варианты|фильмы|что-нибудь|раз))?")
-# «уже смотрел Брат», «видела Шал», «не предлагай Брат 2», «Брат көрдім» не разбирается
-WATCHED = re.compile(r"(уже )?(смотрел[аи]?|видел[аи]?|не предлагай|көрдім)\s*")
+# «уже смотрел Брат», «видела Шал», «не предлагай Брат 2», «Шалды көрдім»
+WATCHED = re.compile(r"(уже )?(смотрел[аи]?|видел[аи]?|не предлагай"
+                     r"|көрдім|көрдік|көргенмін|көріп қойдым)\s*")
+# Окончание винительного падежа в казахском: «Шалды», «Күлпәшті», «Брат 2-ні»
+SUFFIXES = ("", "ны", "ні", "ды", "ді", "ты", "ті", "н",
+            "-ны", "-ні", "-ды", "-ді", "-ты", "-ті")
 # Между названиями: запятая, «и», кавычки
 BETWEEN = re.compile(r"[\s,«»\"']*(и\s+)?[\s«»\"']*")
 WORD = re.compile(r"\w{3,}")
@@ -56,12 +60,16 @@ class Dialogue:
             return self.run(self.last_query) if self.last_query else HINT
         found = WATCHED.search(norm(text))
         if found:
-            films, end = self.watched(text, found.end())
+            start, (films, end) = found.start(), self.watched(text, found.end())
+            if not films:
+                # порядок «Күлпәшті көрдім» или «Брат уже смотрел»
+                films, start = self.before(text, found.start())
+                end = found.end()
             if not films:
                 return UNKNOWN
             self.excluded |= {str(f["id"]) for f in films}
             names = ", ".join(f"«{f['title']}»" for f in films)
-            text = (text[:found.start()] + " " + text[end:]).strip(" ,.;:-—«»\"'")
+            text = (text[:start] + " " + text[end:]).strip(" ,.;:-—«»\"'")
             if not WORD.search(text):
                 return f"Понял, {names} больше не предложу."
         if self.pending:
@@ -83,6 +91,18 @@ class Dialogue:
                 return films, pos if films else start
             films.append(film)
             pos += len(norm(film["title"]))
+
+    def before(self, text, stop):
+        """Название, которым кончается текст перед глаголом, с казахским
+        окончанием или без него. Возвращает ([фильм], начало названия)."""
+        tail = norm(text[:stop]).rstrip(" «»\"'")
+        for title, film in self.titles:
+            for suffix in SUFFIXES:
+                start = len(tail) - len(title) - len(suffix)
+                if (tail.endswith(title + suffix)
+                        and (start == 0 or not tail[start - 1].isalnum())):
+                    return [film], start
+        return [], stop
 
     def run(self, query):
         """Подбор по каталогу без показанных и исключённых фильмов."""

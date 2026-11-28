@@ -110,7 +110,6 @@ def test_several_titles_in_quotes():
     assert "«Брат»" in reply and "«Брат 2»" in reply
 
 
-@pytest.mark.xfail(strict=True, reason="название перед глаголом пока не разбирается")
 @pytest.mark.parametrize("text, film", [
     ("Шалды көрдім", "d-4"),            # казахский: окончание -ды, глагол в конце
     ("Тюльпанды көргенмін", "d-5"),
