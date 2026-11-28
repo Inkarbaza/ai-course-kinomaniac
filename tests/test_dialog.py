@@ -141,3 +141,109 @@ def test_reset_clears_exclusions():
     chat.reset()
     chat.handle("кино на вечер")
     assert {"d-1", "d-3"} <= set(fake.calls[1]["ids"])
+
+
+# ---------- разбор реплики моделью: модель понимает, код сверяет ----------
+
+LATER = pytest.mark.xfail(strict=True, reason="разбора реплики моделью ещё нет")
+
+
+class FakeUnderstand:
+    """Разбор-заглушка: отдаёт готовый Turn и запоминает, что ему показали."""
+
+    def __init__(self, *turns):
+        self.turns = list(turns)
+        self.calls = []
+
+    def __call__(self, client, model, text, last_shown, question):
+        self.calls.append({"text": text, "shown": [f["id"] for f in last_shown]})
+        return self.turns.pop(0)
+
+
+def smart(understand, *replies):
+    fake = FakePick(*replies)
+    chat = dialog.Dialogue(client=None, model="m", films=FILMS, pick=fake,
+                           understand=understand)
+    return chat, fake
+
+
+def turn(**fields):
+    return dialog.Turn(**{"more": False, "watched_numbers": [], "watched_titles": [],
+                          "query": None, **fields})
+
+
+@LATER
+def test_watched_by_number():
+    """«Второй уже смотрела» после ответа из трёх фильмов: исключён второй."""
+    understand = FakeUnderstand(turn(query="кино на вечер"),
+                                turn(watched_numbers=[2]))
+    chat, fake = smart(understand, ok("d-3", "d-4", "d-5"))
+    chat.handle("кино на вечер")
+    reply = chat.handle("второй уже смотрела")
+    assert chat.excluded == {"d-4"}
+    assert "«Шал»" in reply
+    assert understand.calls[1]["shown"] == ["d-3", "d-4", "d-5"]
+
+
+@LATER
+def test_number_out_of_list():
+    """Модель назвала номер 7, а показано три фильма: ничего не исключено."""
+    understand = FakeUnderstand(turn(query="кино"), turn(watched_numbers=[7]))
+    chat, fake = smart(understand, ok("d-3", "d-4", "d-5"))
+    chat.handle("кино")
+    assert "не нашёл" in chat.handle("седьмой видел").lower()
+    assert chat.excluded == set()
+
+
+@LATER
+def test_watched_title_with_typo():
+    """«Тюльпанн» с опечаткой: код находит «Тюльпан» по близкому названию."""
+    chat, fake = smart(FakeUnderstand(turn(watched_titles=["Тюльпанн"])))
+    chat.handle("тюльпанн уже видела")
+    assert chat.excluded == {"d-5"}
+
+
+@LATER
+def test_model_title_not_in_catalog():
+    """Модель вернула название, которого нет в каталоге: бот так и отвечает."""
+    chat, fake = smart(FakeUnderstand(turn(watched_titles=["Аватар"])))
+    assert "не нашёл" in chat.handle("аватар смотрел").lower()
+    assert chat.excluded == set()
+
+
+@LATER
+def test_watched_number_and_query():
+    """Исключение по номеру и новый запрос в одном сообщении: подбор сразу."""
+    understand = FakeUnderstand(turn(query="кино"),
+                                turn(watched_numbers=[1], query="комедия"))
+    chat, fake = smart(understand, ok("d-1"), ok("d-3"))
+    chat.handle("кино")
+    chat.handle("первый видел, давай комедию")
+    assert fake.calls[1]["query"] == "комедия"
+    assert "d-1" not in fake.calls[1]["ids"]
+
+
+@LATER
+def test_rules_when_model_fails():
+    """Разбор моделью не удался (None): сообщение разбирают правила."""
+    chat, fake = smart(FakeUnderstand(None))
+    chat.handle("уже смотрел Брат")
+    assert chat.excluded == {"d-1"}
+
+
+@LATER
+def test_read_turn_prompt_and_journal(tmp_path, monkeypatch):
+    """В промпте сообщение и пронумерованный показанный список, в журнале step dialog."""
+    import json
+
+    from test_kino import FakeClient, completion
+
+    monkeypatch.chdir(tmp_path)
+    client = FakeClient(completion(turn(watched_numbers=[2])))
+    result = dialog.read_turn(client, "m", "второй уже смотрела", FILMS[:2], None)
+    assert result.watched_numbers == [2]
+    prompt = client.prompt()
+    assert "<сообщение>второй уже смотрела</сообщение>" in prompt
+    assert "1. Брат (1997)" in prompt and "2. Брат 2 (2000)" in prompt
+    row = json.loads((tmp_path / "calls.jsonl").read_text(encoding="utf-8"))
+    assert row["step"] == "dialog"
