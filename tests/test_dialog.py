@@ -102,6 +102,14 @@ def test_watched_and_query_in_one_message():
     assert "d-1" in fake.calls[0]["ids"]
 
 
+def test_several_titles_in_quotes():
+    """«Уже смотрел «Брат» и Брат 2»: исключены оба, кавычки не мешают."""
+    chat, fake = talk()
+    reply = chat.handle("уже смотрел «Брат» и Брат 2")
+    assert chat.excluded == {"d-1", "d-2"}
+    assert "«Брат»" in reply and "«Брат 2»" in reply
+
+
 def test_unknown_title_reported():
     """Фильма из сообщения нет в каталоге: бот так и отвечает, подбора нет."""
     chat, fake = talk()

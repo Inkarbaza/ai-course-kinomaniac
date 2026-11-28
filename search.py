@@ -145,8 +145,11 @@ _cache = {}
 
 
 def vectors(films):
-    """TF-IDF всего каталога считается один раз на каталог."""
-    key = (id(films), len(films))
+    """TF-IDF всего каталога считается один раз на каталог.
+
+    Ключ это id фильмов: бот каждый раз передаёт новый список без показанных
+    фильмов, и по адресу списка в памяти его не отличить от прежнего."""
+    key = tuple(str(f["id"]) for f in films)
     if key not in _cache:
         vectorizer = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5),
                                      sublinear_tf=True)
