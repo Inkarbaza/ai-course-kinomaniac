@@ -1,0 +1,1385 @@
+[
+ {
+  "qid": "Q733059",
+  "title": "Монгол",
+  "year": 2007,
+  "minutes": 120,
+  "genres": [
+   "исторический",
+   "военный",
+   "биография",
+   "драма"
+  ],
+  "countries": [
+   "Казахстан",
+   "Германия",
+   "Россия"
+  ],
+  "languages": [
+   "русский",
+   "монгольский",
+   "севернокитайский",
+   "путунхуа"
+  ],
+  "kazakh": true,
+  "source": "https://www.wikidata.org/wiki/Q733059",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B3%D0%BE%D0%BB_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC)",
+  "genres_wikidata": [
+   "исторический фильм",
+   "военный фильм",
+   "биографический фильм",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q1325503",
+  "title": "Кочевник",
+  "year": 2005,
+  "minutes": 122,
+  "genres": [
+   "биография",
+   "приключения",
+   "драма"
+  ],
+  "countries": [
+   "Казахстан",
+   "Франция"
+  ],
+  "languages": [
+   "русский",
+   "казахский"
+  ],
+  "kazakh": true,
+  "source": "https://www.wikidata.org/wiki/Q1325503",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%87%D0%B5%D0%B2%D0%BD%D0%B8%D0%BA_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC)",
+  "genres_wikidata": [
+   "биографический фильм",
+   "приключенческий фильм",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q584029",
+  "title": "Тюльпан",
+  "year": 2008,
+  "minutes": 100,
+  "genres": [
+   "комедия",
+   "драма"
+  ],
+  "countries": [
+   "Казахстан",
+   "Германия",
+   "Россия",
+   "Швейцария",
+   "Польша"
+  ],
+  "languages": [
+   "русский",
+   "казахский"
+  ],
+  "kazakh": true,
+  "source": "https://www.wikidata.org/wiki/Q584029",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%A2%D1%8E%D0%BB%D1%8C%D0%BF%D0%B0%D0%BD_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC)",
+  "genres_wikidata": [
+   "комедийный фильм",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q27048815",
+  "title": "Аманат",
+  "year": 2016,
+  "minutes": 127,
+  "genres": [
+   "драма"
+  ],
+  "countries": [
+   "Казахстан"
+  ],
+  "languages": [
+   "русский",
+   "казахский"
+  ],
+  "kazakh": true,
+  "source": "https://www.wikidata.org/wiki/Q27048815",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%90%D0%BC%D0%B0%D0%BD%D0%B0%D1%82_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC,_2015)",
+  "genres_wikidata": [
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q40805406",
+  "title": "Дорога к матери",
+  "year": 2016,
+  "minutes": 130,
+  "genres": [
+   "драма"
+  ],
+  "countries": [
+   "Казахстан"
+  ],
+  "languages": [
+   "казахский"
+  ],
+  "kazakh": true,
+  "source": "https://www.wikidata.org/wiki/Q40805406",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D1%80%D0%BE%D0%B3%D0%B0_%D0%BA_%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8",
+  "genres_wikidata": []
+ },
+ {
+  "qid": "Q15270612",
+  "title": "Ер Тостик и Айдахар",
+  "year": 2013,
+  "minutes": 67,
+  "genres": [
+   "мультфильм",
+   "сказка"
+  ],
+  "countries": [
+   "Казахстан"
+  ],
+  "languages": [
+   "казахский"
+  ],
+  "kazakh": true,
+  "source": "https://www.wikidata.org/wiki/Q15270612",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%95%D1%80_%D0%A2%D0%BE%D1%81%D1%82%D0%B8%D0%BA_%D0%B8_%D0%90%D0%B9%D0%B4%D0%B0%D1%85%D0%B0%D1%80",
+  "genres_wikidata": []
+ },
+ {
+  "qid": "Q52009401",
+  "title": "Айка",
+  "year": 2018,
+  "minutes": 114,
+  "genres": [
+   "драма"
+  ],
+  "countries": [
+   "Казахстан",
+   "Германия",
+   "Китай",
+   "Россия",
+   "Польша"
+  ],
+  "languages": [
+   "русский",
+   "киргизский"
+  ],
+  "kazakh": true,
+  "source": "https://www.wikidata.org/wiki/Q52009401",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%90%D0%B9%D0%BA%D0%B0_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC)",
+  "genres_wikidata": [
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q2658852",
+  "title": "Подарок Сталину",
+  "year": 2008,
+  "minutes": 97,
+  "genres": [
+   "драма"
+  ],
+  "countries": [
+   "Россия",
+   "Польша",
+   "Израиль",
+   "Казахстан"
+  ],
+  "languages": [
+   "русский",
+   "казахский"
+  ],
+  "kazakh": true,
+  "source": "https://www.wikidata.org/wiki/Q2658852",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B0%D1%80%D0%BE%D0%BA_%D0%A1%D1%82%D0%B0%D0%BB%D0%B8%D0%BD%D1%83",
+  "genres_wikidata": [
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q13417189",
+  "title": "Интерстеллар",
+  "year": 2014,
+  "minutes": 169,
+  "genres": [
+   "триллер",
+   "фантастика",
+   "приключения",
+   "драма"
+  ],
+  "countries": [
+   "Великобритания",
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q13417189",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%98%D0%BD%D1%82%D0%B5%D1%80%D1%81%D1%82%D0%B5%D0%BB%D0%BB%D0%B0%D1%80",
+  "genres_wikidata": [
+   "фильм-триллер",
+   "антиутопический фильм",
+   "фильм о путешествиях во времени",
+   "научно-фантастический фильм",
+   "твёрдая научная фантастика",
+   "приключенческий фильм",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q2579784",
+  "title": "Гравитация",
+  "year": 2013,
+  "minutes": 91,
+  "genres": [
+   "триллер",
+   "фантастика",
+   "ужасы",
+   "драма"
+  ],
+  "countries": [
+   "Великобритания",
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q2579784",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%93%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D0%B0%D1%86%D0%B8%D1%8F_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC)",
+  "genres_wikidata": [
+   "фильм-выживание",
+   "фильм-триллер",
+   "научно-фантастический фильм",
+   "фильм-катастрофа",
+   "технотриллер",
+   "фильм ужасов",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q18547944",
+  "title": "Марсианин",
+  "year": 2015,
+  "minutes": 141,
+  "genres": [
+   "боевик",
+   "приключения",
+   "фантастика",
+   "драма"
+  ],
+  "countries": [
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q18547944",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%80%D1%81%D0%B8%D0%B0%D0%BD%D0%B8%D0%BD_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC)",
+  "genres_wikidata": [
+   "фильм-выживание",
+   "боевик",
+   "приключенческий фильм",
+   "научно-фантастический фильм",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q103474",
+  "title": "Космическая одиссея 2001 года",
+  "year": 1968,
+  "minutes": 143,
+  "genres": [
+   "фантастика"
+  ],
+  "countries": [
+   "Великобритания",
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q103474",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%81%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B4%D0%B8%D1%81%D1%81%D0%B5%D1%8F_2001_%D0%B3%D0%BE%D0%B4%D0%B0",
+  "genres_wikidata": [
+   "артхаусный научно-фантастический фильм",
+   "фантастический фильм о космосе",
+   "эпический фильм",
+   "фильм-тайна"
+  ]
+ },
+ {
+  "qid": "Q125772",
+  "title": "Солярис",
+  "year": 1972,
+  "minutes": 160,
+  "genres": [
+   "фантастика",
+   "приключения",
+   "драма"
+  ],
+  "countries": [
+   "СССР"
+  ],
+  "languages": [
+   "русский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q125772",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BB%D1%8F%D1%80%D0%B8%D1%81_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC,_1972)",
+  "genres_wikidata": [
+   "артхаусный научно-фантастический фильм",
+   "артхаус",
+   "научно-фантастический фильм",
+   "приключенческий фильм",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q25188",
+  "title": "Начало",
+  "year": 2010,
+  "minutes": 148,
+  "genres": [
+   "триллер",
+   "фантастика",
+   "боевик",
+   "приключения",
+   "драма"
+  ],
+  "countries": [
+   "Великобритания",
+   "США"
+  ],
+  "languages": [
+   "японский",
+   "французский",
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q25188",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D1%87%D0%B0%D0%BB%D0%BE_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC,_2010)",
+  "genres_wikidata": [
+   "фильм-тайна",
+   "фильм-триллер",
+   "научно-фантастический фильм",
+   "боевик",
+   "приключенческий фильм",
+   "драматический фильм",
+   "научно-фантастический экшн",
+   "фильм-ограбление"
+  ]
+ },
+ {
+  "qid": "Q20382729",
+  "title": "Прибытие",
+  "year": 2016,
+  "minutes": 116,
+  "genres": [
+   "триллер",
+   "фантастика",
+   "драма"
+  ],
+  "countries": [
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q20382729",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%B8%D0%B1%D1%8B%D1%82%D0%B8%D0%B5_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC,_2016)",
+  "genres_wikidata": [
+   "фильм-триллер",
+   "фильм-тайна",
+   "научно-фантастический фильм",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q46551",
+  "title": "Престиж",
+  "year": 2006,
+  "minutes": 125,
+  "genres": [
+   "драма",
+   "триллер",
+   "фэнтези"
+  ],
+  "countries": [
+   "США",
+   "Великобритания"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q46551",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%B5%D1%81%D1%82%D0%B8%D0%B6_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC)",
+  "genres_wikidata": [
+   "драматический фильм",
+   "магический реализм",
+   "фильм-тайна",
+   "фильм-триллер",
+   "фэнтезийный фильм"
+  ]
+ },
+ {
+  "qid": "Q208269",
+  "title": "Вечное сияние чистого разума",
+  "year": 2004,
+  "minutes": 104,
+  "genres": [
+   "мелодрама",
+   "драма",
+   "фантастика",
+   "комедия",
+   "фэнтези"
+  ],
+  "countries": [
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q208269",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D1%87%D0%BD%D0%BE%D0%B5_%D1%81%D0%B8%D1%8F%D0%BD%D0%B8%D0%B5_%D1%87%D0%B8%D1%81%D1%82%D0%BE%D0%B3%D0%BE_%D1%80%D0%B0%D0%B7%D1%83%D0%BC%D0%B0",
+  "genres_wikidata": [
+   "романтическая комедия",
+   "мелодрама",
+   "научно-фантастический фильм",
+   "комедийная драма",
+   "фэнтезийный фильм"
+  ]
+ },
+ {
+  "qid": "Q91540",
+  "title": "Назад в будущее",
+  "year": 1985,
+  "minutes": 115,
+  "genres": [
+   "фантастика",
+   "приключения",
+   "комедия"
+  ],
+  "countries": [
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q91540",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D0%B7%D0%B0%D0%B4_%D0%B2_%D0%B1%D1%83%D0%B4%D1%83%D1%89%D0%B5%D0%B5",
+  "genres_wikidata": [
+   "фильм о путешествиях во времени",
+   "подростковый фильм",
+   "научно-фантастический фильм",
+   "приключенческий фильм",
+   "комедийный фильм"
+  ]
+ },
+ {
+  "qid": "Q488655",
+  "title": "День сурка",
+  "year": 1993,
+  "minutes": 101,
+  "genres": [
+   "мелодрама",
+   "комедия",
+   "драма",
+   "фантастика",
+   "фэнтези"
+  ],
+  "countries": [
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q488655",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D0%BD%D1%8C_%D1%81%D1%83%D1%80%D0%BA%D0%B0_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC)",
+  "genres_wikidata": [
+   "магический реализм",
+   "романтический фильм",
+   "романтическая комедия",
+   "мелодрама",
+   "научно-фантастический фильм",
+   "комедийная драма",
+   "комедийный фильм",
+   "фэнтезийный фильм"
+  ]
+ },
+ {
+  "qid": "Q155653",
+  "title": "Унесённые призраками",
+  "year": 2001,
+  "minutes": 125,
+  "genres": [
+   "мультфильм",
+   "семейный",
+   "фэнтези",
+   "драма",
+   "мультфильм"
+  ],
+  "countries": [
+   "Япония"
+  ],
+  "languages": [
+   "японский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q155653",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%A3%D0%BD%D0%B5%D1%81%D1%91%D0%BD%D0%BD%D1%8B%D0%B5_%D0%BF%D1%80%D0%B8%D0%B7%D1%80%D0%B0%D0%BA%D0%B0%D0%BC%D0%B8",
+  "genres_wikidata": [
+   "детский фильм",
+   "фэнтезийный фильм",
+   "драматический фильм",
+   "фэнтезийная манга или аниме",
+   "фильм о взрослении",
+   "исэкай",
+   "мистический фильм"
+  ]
+ },
+ {
+  "qid": "Q39571",
+  "title": "Мой сосед Тоторо",
+  "year": 1988,
+  "minutes": 86,
+  "genres": [
+   "мультфильм",
+   "семейный",
+   "фэнтези",
+   "драма"
+  ],
+  "countries": [
+   "Япония"
+  ],
+  "languages": [
+   "японский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q39571",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B9_%D1%81%D0%BE%D1%81%D0%B5%D0%B4_%D0%A2%D0%BE%D1%82%D0%BE%D1%80%D0%BE",
+  "genres_wikidata": [
+   "мистический фильм",
+   "детский фильм",
+   "фэнтезийный фильм",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q171048",
+  "title": "История игрушек",
+  "year": 1995,
+  "minutes": 80,
+  "genres": [
+   "мультфильм",
+   "приключения",
+   "комедия",
+   "фэнтези"
+  ],
+  "countries": [
+   "США"
+  ],
+  "languages": [
+   "испанский",
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q171048",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%98%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F_%D0%B8%D0%B3%D1%80%D1%83%D1%88%D0%B5%D0%BA",
+  "genres_wikidata": [
+   "бадди-муви",
+   "приключенческий фильм",
+   "комедийный фильм",
+   "фэнтезийный фильм"
+  ]
+ },
+ {
+  "qid": "Q174811",
+  "title": "Вверх",
+  "year": 2009,
+  "minutes": 96,
+  "genres": [
+   "мультфильм",
+   "приключения",
+   "комедия",
+   "фэнтези"
+  ],
+  "countries": [
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q174811",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%92%D0%B2%D0%B5%D1%80%D1%85",
+  "genres_wikidata": [
+   "приключенческий фильм",
+   "комедийный фильм",
+   "фэнтезийный фильм"
+  ]
+ },
+ {
+  "qid": "Q5815826",
+  "title": "Тайна Коко",
+  "year": 2017,
+  "minutes": 109,
+  "genres": [
+   "мультфильм",
+   "детектив",
+   "мелодрама",
+   "семейный",
+   "мюзикл",
+   "приключения",
+   "комедия",
+   "фэнтези",
+   "драма"
+  ],
+  "countries": [
+   "Мексика",
+   "США"
+  ],
+  "languages": [
+   "испанский",
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q5815826",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%A2%D0%B0%D0%B9%D0%BD%D0%B0_%D0%9A%D0%BE%D0%BA%D0%BE",
+  "genres_wikidata": [
+   "детективный фильм",
+   "фильм о привидениях",
+   "мелодрама",
+   "семейный фильм",
+   "музыкальный фильм",
+   "приключенческий фильм",
+   "комедийный фильм",
+   "фэнтезийный фильм",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q27590871",
+  "title": "Приключения Паддингтона 2",
+  "year": 2017,
+  "minutes": 103,
+  "genres": [
+   "семейный",
+   "приключения",
+   "комедия"
+  ],
+  "countries": [
+   "Великобритания",
+   "Франция"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q27590871",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%B8%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D1%8F_%D0%9F%D0%B0%D0%B4%D0%B4%D0%B8%D0%BD%D0%B3%D1%82%D0%BE%D0%BD%D0%B0_2",
+  "genres_wikidata": [
+   "семейный фильм",
+   "приключенческий фильм",
+   "комедийный фильм"
+  ]
+ },
+ {
+  "qid": "Q6144664",
+  "title": "Головоломка",
+  "year": 2015,
+  "minutes": 94,
+  "genres": [
+   "мультфильм",
+   "семейный",
+   "драма",
+   "приключения",
+   "комедия",
+   "фэнтези"
+  ],
+  "countries": [
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q6144664",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%93%D0%BE%D0%BB%D0%BE%D0%B2%D0%BE%D0%BB%D0%BE%D0%BC%D0%BA%D0%B0_(%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D1%84%D0%B8%D0%BB%D1%8C%D0%BC)",
+  "genres_wikidata": [
+   "детский фильм",
+   "семейный фильм",
+   "комедийная драма",
+   "приключенческий фильм",
+   "комедийный фильм",
+   "фэнтезийный фильм",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q3521099",
+  "title": "Отель «Гранд Будапешт»",
+  "year": 2014,
+  "minutes": 99,
+  "genres": [
+   "криминал",
+   "мелодрама",
+   "комедия",
+   "приключения",
+   "драма"
+  ],
+  "countries": [
+   "Германия",
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q3521099",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%9E%D1%82%D0%B5%D0%BB%D1%8C_%C2%AB%D0%93%D1%80%D0%B0%D0%BD%D0%B4_%D0%91%D1%83%D0%B4%D0%B0%D0%BF%D0%B5%D1%88%D1%82%C2%BB",
+  "genres_wikidata": [
+   "криминальный фильм",
+   "романтический фильм",
+   "трагикомедия",
+   "приключенческий фильм",
+   "комедийный фильм",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q595",
+  "title": "1+1",
+  "year": 2011,
+  "minutes": 112,
+  "genres": [
+   "биография",
+   "комедия",
+   "драма"
+  ],
+  "countries": [
+   "Франция"
+  ],
+  "languages": [
+   "французский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q595",
+  "ruwiki": "https://ru.wikipedia.org/wiki/1%2B1_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC)",
+  "genres_wikidata": [
+   "биографический фильм",
+   "комедийный фильм",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q105031",
+  "title": "Один дома",
+  "year": 1990,
+  "minutes": 103,
+  "genres": [
+   "семейный",
+   "приключения",
+   "комедия"
+  ],
+  "countries": [
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q105031",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%9E%D0%B4%D0%B8%D0%BD_%D0%B4%D0%BE%D0%BC%D0%B0",
+  "genres_wikidata": [
+   "семейный фильм",
+   "рождественский фильм",
+   "приключенческий фильм",
+   "комедийный фильм"
+  ]
+ },
+ {
+  "qid": "Q484048",
+  "title": "Амели",
+  "year": 2001,
+  "minutes": 122,
+  "genres": [
+   "комедия",
+   "драма",
+   "мелодрама"
+  ],
+  "countries": [
+   "Франция"
+  ],
+  "languages": [
+   "французский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q484048",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%90%D0%BC%D0%B5%D0%BB%D0%B8",
+  "genres_wikidata": [
+   "комедийный фильм",
+   "драматический фильм",
+   "романтическая комедия",
+   "магический реализм"
+  ]
+ },
+ {
+  "qid": "Q913426",
+  "title": "Ирония судьбы, или С лёгким паром!",
+  "year": 1976,
+  "minutes": 184,
+  "genres": [
+   "мелодрама",
+   "комедия"
+  ],
+  "countries": [
+   "СССР"
+  ],
+  "languages": [
+   "русский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q913426",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%98%D1%80%D0%BE%D0%BD%D0%B8%D1%8F_%D1%81%D1%83%D0%B4%D1%8C%D0%B1%D1%8B,_%D0%B8%D0%BB%D0%B8_%D0%A1_%D0%BB%D1%91%D0%B3%D0%BA%D0%B8%D0%BC_%D0%BF%D0%B0%D1%80%D0%BE%D0%BC!",
+  "genres_wikidata": [
+   "романтическая комедия",
+   "трагикомедия"
+  ]
+ },
+ {
+  "qid": "Q625110",
+  "title": "Джентльмены удачи",
+  "year": 1971,
+  "minutes": 86,
+  "genres": [
+   "криминал",
+   "комедия",
+   "драма"
+  ],
+  "countries": [
+   "СССР"
+  ],
+  "languages": [
+   "русский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q625110",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%94%D0%B6%D0%B5%D0%BD%D1%82%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D1%8B_%D1%83%D0%B4%D0%B0%D1%87%D0%B8",
+  "genres_wikidata": [
+   "криминальный фильм",
+   "фильм-тайна",
+   "комедийный фильм",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q186341",
+  "title": "Сияние",
+  "year": 1980,
+  "minutes": 119,
+  "genres": [
+   "драма",
+   "триллер",
+   "ужасы"
+  ],
+  "countries": [
+   "Великобритания",
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q186341",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D1%8F%D0%BD%D0%B8%D0%B5_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC,_1980)",
+  "genres_wikidata": [
+   "фильм-саспенс",
+   "фильм о привидениях",
+   "драматический фильм",
+   "психологический фильм-триллер",
+   "фильм-тайна",
+   "фильм-триллер",
+   "фильм ужасов о сверхъестественном",
+   "психологический фильм ужасов",
+   "психологический драматический фильм",
+   "фильм ужасов"
+  ]
+ },
+ {
+  "qid": "Q25136235",
+  "title": "Прочь",
+  "year": 2017,
+  "minutes": 104,
+  "genres": [
+   "триллер",
+   "комедия",
+   "ужасы"
+  ],
+  "countries": [
+   "Япония",
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q25136235",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%BE%D1%87%D1%8C",
+  "genres_wikidata": [
+   "фильм-триллер",
+   "фильм-тайна",
+   "комедия ужасов",
+   "фильм ужасов"
+  ]
+ },
+ {
+  "qid": "Q39070473",
+  "title": "Тихое место",
+  "year": 2018,
+  "minutes": 90,
+  "genres": [
+   "триллер",
+   "фантастика",
+   "ужасы"
+  ],
+  "countries": [
+   "США"
+  ],
+  "languages": [
+   "английский",
+   "амслен"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q39070473",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D1%85%D0%BE%D0%B5_%D0%BC%D0%B5%D1%81%D1%82%D0%BE",
+  "genres_wikidata": [
+   "апокалиптический фильм",
+   "фильм-триллер",
+   "постапокалиптический фильм",
+   "научно-фантастический фильм",
+   "фильм ужасов"
+  ]
+ },
+ {
+  "qid": "Q41483",
+  "title": "Хороший, плохой, злой",
+  "year": 1966,
+  "minutes": 174,
+  "genres": [
+   "вестерн",
+   "военный",
+   "боевик",
+   "драма"
+  ],
+  "countries": [
+   "Германия",
+   "Италия",
+   "Испания"
+  ],
+  "languages": [
+   "итальянский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q41483",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%A5%D0%BE%D1%80%D0%BE%D1%88%D0%B8%D0%B9,_%D0%BF%D0%BB%D0%BE%D1%85%D0%BE%D0%B9,_%D0%B7%D0%BB%D0%BE%D0%B9",
+  "genres_wikidata": [
+   "фильм-охота за сокровищами",
+   "эпический фильм",
+   "спагетти-вестерн",
+   "военный фильм",
+   "боевик",
+   "вестерн",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q104137",
+  "title": "Непрощённый",
+  "year": 1992,
+  "minutes": 130,
+  "genres": [
+   "криминал",
+   "вестерн",
+   "драма"
+  ],
+  "countries": [
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q104137",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%BF%D1%80%D0%BE%D1%89%D1%91%D0%BD%D0%BD%D1%8B%D0%B9_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC,_1992)",
+  "genres_wikidata": [
+   "криминальный фильм",
+   "вестерн",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q2306068",
+  "title": "Белое солнце пустыни",
+  "year": 1969,
+  "minutes": 83,
+  "genres": [
+   "мелодрама",
+   "военный",
+   "комедия",
+   "приключения"
+  ],
+  "countries": [
+   "СССР"
+  ],
+  "languages": [
+   "русский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q2306068",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%BE%D0%B5_%D1%81%D0%BE%D0%BB%D0%BD%D1%86%D0%B5_%D0%BF%D1%83%D1%81%D1%82%D1%8B%D0%BD%D0%B8",
+  "genres_wikidata": [
+   "истерн",
+   "романтический фильм",
+   "военный фильм",
+   "трагикомедия",
+   "приключенческий фильм"
+  ]
+ },
+ {
+  "qid": "Q172241",
+  "title": "Побег из Шоушенка",
+  "year": 1994,
+  "minutes": 142,
+  "genres": [
+   "криминал",
+   "драма"
+  ],
+  "countries": [
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q172241",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B1%D0%B5%D0%B3_%D0%B8%D0%B7_%D0%A8%D0%BE%D1%83%D1%88%D0%B5%D0%BD%D0%BA%D0%B0",
+  "genres_wikidata": [
+   "тюремный фильм",
+   "криминальный фильм",
+   "бадди-муви",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q134773",
+  "title": "Форрест Гамп",
+  "year": 1994,
+  "minutes": 142,
+  "genres": [
+   "мелодрама",
+   "драма",
+   "комедия"
+  ],
+  "countries": [
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q134773",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%A4%D0%BE%D1%80%D1%80%D0%B5%D1%81%D1%82_%D0%93%D0%B0%D0%BC%D0%BF",
+  "genres_wikidata": [
+   "романтическая комедия",
+   "фильм об американском футболе",
+   "фильм о взрослении",
+   "флешбэк-фильм",
+   "историческая драма",
+   "трагикомедия",
+   "комедийный фильм",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q61448040",
+  "title": "Паразиты",
+  "year": 2019,
+  "minutes": 132,
+  "genres": [
+   "триллер",
+   "драма"
+  ],
+  "countries": [
+   "Республика Корея"
+  ],
+  "languages": [
+   "корейский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q61448040",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%B7%D0%B8%D1%82%D1%8B_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC)",
+  "genres_wikidata": [
+   "фильм-триллер",
+   "комедийная драма",
+   "чёрный юмор"
+  ]
+ },
+ {
+  "qid": "Q2345",
+  "title": "12 разгневанных мужчин",
+  "year": 1957,
+  "minutes": 95,
+  "genres": [
+   "драма"
+  ],
+  "countries": [
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q2345",
+  "ruwiki": "https://ru.wikipedia.org/wiki/12_%D1%80%D0%B0%D0%B7%D0%B3%D0%BD%D0%B5%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D1%85_%D0%BC%D1%83%D0%B6%D1%87%D0%B8%D0%BD_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC,_1957)",
+  "genres_wikidata": [
+   "фильм в замкнутом пространстве",
+   "процессуальная драма",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q44578",
+  "title": "Титаник",
+  "year": 1997,
+  "minutes": 194,
+  "genres": [
+   "исторический",
+   "мелодрама",
+   "драма"
+  ],
+  "countries": [
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q44578",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D0%BA_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC,_1997)",
+  "genres_wikidata": [
+   "исторический фильм",
+   "мелодрама",
+   "флешбэк-фильм",
+   "эпический фильм",
+   "романтический фильм",
+   "фильм-катастрофа",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q20856802",
+  "title": "Ла-Ла Ленд",
+  "year": 2016,
+  "minutes": 128,
+  "genres": [
+   "драма",
+   "мелодрама",
+   "мюзикл",
+   "комедия"
+  ],
+  "countries": [
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q20856802",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%9B%D0%B0-%D0%9B%D0%B0_%D0%9B%D0%B5%D0%BD%D0%B4",
+  "genres_wikidata": [
+   "танцевальный фильм",
+   "комедийная драма",
+   "романтический фильм",
+   "музыкальный фильм",
+   "комедийный фильм",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q201293",
+  "title": "Римские каникулы",
+  "year": 1953,
+  "minutes": 118,
+  "genres": [
+   "мелодрама",
+   "комедия",
+   "драма"
+  ],
+  "countries": [
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q201293",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%A0%D0%B8%D0%BC%D1%81%D0%BA%D0%B8%D0%B5_%D0%BA%D0%B0%D0%BD%D0%B8%D0%BA%D1%83%D0%BB%D1%8B",
+  "genres_wikidata": [
+   "романтическая комедия",
+   "комедийный фильм",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q83495",
+  "title": "Матрица",
+  "year": 1999,
+  "minutes": 136,
+  "genres": [
+   "триллер",
+   "фантастика",
+   "боевик",
+   "криминал"
+  ],
+  "countries": [
+   "Австралия",
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q83495",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC)",
+  "genres_wikidata": [
+   "антиутопический фильм",
+   "супергеройский фильм",
+   "экшен-триллер",
+   "постапокалиптический фильм",
+   "фильм-триллер",
+   "научно-фантастический фильм",
+   "боевик",
+   "нуар",
+   "киберпанк"
+  ]
+ },
+ {
+  "qid": "Q1757288",
+  "title": "Безумный Макс: Дорога ярости",
+  "year": 2015,
+  "minutes": 120,
+  "genres": [
+   "фантастика",
+   "боевик",
+   "приключения"
+  ],
+  "countries": [
+   "Австралия",
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q1757288",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%B7%D1%83%D0%BC%D0%BD%D1%8B%D0%B9_%D0%9C%D0%B0%D0%BA%D1%81:_%D0%94%D0%BE%D1%80%D0%BE%D0%B3%D0%B0_%D1%8F%D1%80%D0%BE%D1%81%D1%82%D0%B8",
+  "genres_wikidata": [
+   "постапокалиптический фильм",
+   "научно-фантастический фильм",
+   "боевик",
+   "приключенческий фильм",
+   "антиутопический фильм"
+  ]
+ },
+ {
+  "qid": "Q1192679",
+  "title": "Брат",
+  "year": 1997,
+  "minutes": 95,
+  "genres": [
+   "триллер",
+   "криминал",
+   "драма"
+  ],
+  "countries": [
+   "Россия"
+  ],
+  "languages": [
+   "французский",
+   "английский",
+   "русский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q1192679",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%91%D1%80%D0%B0%D1%82_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC,_1997)",
+  "genres_wikidata": [
+   "фильм-триллер",
+   "неонуар",
+   "криминальный фильм",
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q26060",
+  "title": "Токийская повесть",
+  "year": 1953,
+  "minutes": 136,
+  "genres": [
+   "драма"
+  ],
+  "countries": [
+   "Япония"
+  ],
+  "languages": [
+   "японский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q26060",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%A2%D0%BE%D0%BA%D0%B8%D0%B9%D1%81%D0%BA%D0%B0%D1%8F_%D0%BF%D0%BE%D0%B2%D0%B5%D1%81%D1%82%D1%8C",
+  "genres_wikidata": [
+   "драматический фильм"
+  ]
+ },
+ {
+  "qid": "Q484675",
+  "title": "Леон",
+  "year": 1994,
+  "minutes": 110,
+  "genres": [
+   "криминал",
+   "триллер",
+   "боевик",
+   "драма"
+  ],
+  "countries": [
+   "Франция",
+   "США"
+  ],
+  "languages": [
+   "английский"
+  ],
+  "kazakh": false,
+  "source": "https://www.wikidata.org/wiki/Q484675",
+  "ruwiki": "https://ru.wikipedia.org/wiki/%D0%9B%D0%B5%D0%BE%D0%BD_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC)",
+  "genres_wikidata": [
+   "гангстерский фильм",
+   "криминальный триллер",
+   "криминальный фильм",
+   "фильм-тайна",
+   "бадди-муви",
+   "боевик",
+   "драматический фильм"
+  ]
+ }
+]
