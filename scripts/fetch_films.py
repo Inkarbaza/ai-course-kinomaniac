@@ -216,7 +216,7 @@ def main():
             continue
         raw_genres = split(row.get("genres"))
         genres = MANUAL_GENRES.get(item) or short_genres(raw_genres)
-        if item in cartoons:
+        if item in cartoons and "мультфильм" not in genres:
             genres = ["мультфильм"] + genres
         film = {
             "qid": item,
