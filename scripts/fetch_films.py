@@ -10,6 +10,7 @@ scripts/describe_films.py, а films.json собирает scripts/build_catalog.
 страны из P495, язык оригинала из P364, жанры из P136. Подписи русские.
 """
 
+import http.client
 import json
 import re
 import sys
@@ -125,7 +126,8 @@ UNITS = {"Q7727": 1, "Q11574": 1 / 60, "Q25235": 60}
 
 
 def sparql(query, tries=6):
-    """Запрос к Wikidata. На 429 сервер просит подождать (Retry-After)."""
+    """Запрос к Wikidata. На 429 сервер просит подождать (Retry-After),
+    5xx бывают при перегрузке: в обоих случаях запрос повторяется позже."""
     url = ENDPOINT + "?" + urllib.parse.urlencode({"query": query,
                                                    "format": "json"})
     for attempt in range(tries):
@@ -134,9 +136,14 @@ def sparql(query, tries=6):
             with urllib.request.urlopen(request, timeout=120) as answer:
                 return json.load(answer)["results"]["bindings"]
         except urllib.error.HTTPError as error:
-            if error.code not in (429, 503) or attempt == tries - 1:
+            if error.code not in (429, 500, 502, 503, 504) or attempt == tries - 1:
                 raise
             time.sleep(int(error.headers.get("Retry-After") or 30))
+        except (urllib.error.URLError, http.client.HTTPException, OSError):
+            # обрыв соединения или неполный ответ
+            if attempt == tries - 1:
+                raise
+            time.sleep(30)
 
 
 def qid(binding):

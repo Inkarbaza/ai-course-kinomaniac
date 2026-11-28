@@ -13,6 +13,8 @@
 Запрос с ожиданием пройден, если:
 - ожидался no_match, и исход no_match;
 - есть must: исход ok и в ответе хотя бы один фильм из must;
+- есть conditions (поля Filters): исход ok и каждый показанный фильм
+  подходит под эти условия, проверка той же функцией kino.matches;
 - есть forbid: в ответе нет ни одного фильма из forbid.
 """
 
@@ -45,7 +47,7 @@ def journal_rows():
     return [json.loads(line) for line in lines if line.strip()]
 
 
-def passed(expect, outcome, ids):
+def passed(expect, outcome, ids, films=()):
     """True/False для запроса с ожиданием, None если ожидания нет."""
     if not expect:
         return None
@@ -55,6 +57,12 @@ def passed(expect, outcome, ids):
     if expect.get("must") and not (outcome == "ok"
                                    and shown & set(expect["must"])):
         return False
+    if expect.get("conditions"):
+        rule = kino.Filters(**expect["conditions"])
+        by_id = {str(f["id"]): f for f in films}
+        if outcome != "ok" or not all(i in by_id and kino.matches(by_id[i], rule)
+                                      for i in shown):
+            return False
     return not shown & set(expect.get("forbid", []))
 
 
@@ -62,17 +70,19 @@ def count(rows, field):
     return sum(len(row.get(field) or []) for row in rows)
 
 
-def run_once(client, model, items, films, pause):
-    """Один прогон набора: строка на запрос и итоги прогона."""
+def run_once(client, model, items, films, pause, pick=kino.pick):
+    """Один прогон набора: строка на запрос и итоги прогона.
+
+    pick: функция подбора (kino.pick, kino.pick_big или kino.pick_all)."""
     titles = {str(f["id"]): f["title"] for f in films}
     stats = {"verdicts": [], "outcomes": Counter(), "rows": []}
     for item in items:
         before = len(journal_rows())
         # pick печатает фильмы для пользователя, здесь нужен только итог
         with contextlib.redirect_stdout(io.StringIO()):
-            outcome, ids = kino.pick(client, model, item["query"], films)
+            outcome, ids = pick(client, model, item["query"], films)
         rows = journal_rows()[before:]
-        verdict = passed(item.get("expect"), outcome, ids)
+        verdict = passed(item.get("expect"), outcome, ids, films)
         stats["verdicts"].append(verdict)
         stats["outcomes"][outcome] += 1
         stats["rows"] += rows

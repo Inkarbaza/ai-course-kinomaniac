@@ -4,3 +4,5 @@ __pycache__/
 .pytest_cache/
 # Локальные настройки с ключом API
 .env
+# Промежуточный кэш сбора большого каталога
+data/big_cache.json

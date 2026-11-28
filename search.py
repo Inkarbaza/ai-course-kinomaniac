@@ -45,6 +45,15 @@ KAZAKH_WORDS = {
     "күлкілі": "комедия смешной", "қорқынышты": "ужасы страшный", "ертегі": "сказка",
     "фильм": "фильм", "жылдан": "", "кейінгі": "", "туралы": "",
 }
+# Слова о стране → страна каталога. Стран нет в Filters, поэтому они не
+# отсеивают фильмы, а только поднимают их в списке
+COUNTRY_WORDS = [
+    (r"советск|ссср", "СССР"), (r"казахск|казахстан|қазақ", "Казахстан"),
+    (r"американск|голливуд", "США"), (r"японск", "Япония"),
+    (r"французск", "Франция"), (r"индийск", "Индия"),
+    (r"корейск", "Республика Корея"), (r"итальянск", "Италия"),
+    (r"британск", "Великобритания"), (r"российск", "Россия"),
+]
 NEGATION = {"без", "не", "кроме", "нет"}
 HOURS = {"часа": 60, "одного": 60, "полутора": 90, "двух": 120, "трёх": 180, "трех": 180}
 MUST_BOOST = 0.15
@@ -115,6 +124,11 @@ def conditions(query, languages):
             "exclude_genres": exclude or None, "must_genres": must or None}
 
 
+def countries_in(query):
+    text = query.lower()
+    return [country for pattern, country in COUNTRY_WORDS if re.search(pattern, text)]
+
+
 def expanded(query):
     """Запрос с русскими переводами казахских слов."""
     extra = [KAZAKH_WORDS[w] for w in words(query) if w in KAZAKH_WORDS]
@@ -145,12 +159,15 @@ def vectors(films):
 def rank(query, films, pool, k, must_genres=None):
     """До k id из pool (индексы в films) по похожести на запрос.
 
-    Фильм с нужным жанром получает прибавку MUST_BOOST за каждый жанр."""
+    Фильм получает прибавку MUST_BOOST за каждый нужный жанр и за страну,
+    названную в запросе."""
     vectorizer, matrix = vectors(films)
     query_vector = vectorizer.transform([expanded(query).lower()])
     scores = cosine_similarity(query_vector, matrix[pool]).ravel()
+    wanted = set(countries_in(query))
     for n, index in enumerate(pool):
         genres = set(films[index]["genres"])
         scores[n] += MUST_BOOST * len(genres & set(must_genres or []))
+        scores[n] += MUST_BOOST * bool(wanted & set(films[index]["countries"]))
     best = sorted(range(len(pool)), key=lambda n: scores[n], reverse=True)[:k]
     return [films[pool[n]]["id"] for n in best]

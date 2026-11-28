@@ -103,6 +103,12 @@ def test_must_genre_ranks_first():
     assert len(ids) == 6
 
 
+def test_country_word_ranks_first():
+    """«Японский» поднимает фильм из Японии, хотя слова «Япония» в запросе нет."""
+    ids = kino.candidates("японский фильм про лес", FILMS, 6)
+    assert ids[0] == "a-4"
+
+
 def test_kazakh_words_find_russian_description():
     """Казахский запрос про батыра находит фильм с русским описанием про батыра."""
     ids = kino.candidates("қазақ батыры туралы тарихи фильм", FILMS, 1)

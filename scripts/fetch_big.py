@@ -24,6 +24,7 @@ import fetch_films as ff
 sys.stdout.reconfigure(encoding="utf-8")
 
 OUT = Path("data/wikidata_big.json")
+CACHE = Path("data/big_cache.json")
 SMALL = Path("data/wikidata_films.json")
 CATALOG = Path("films.json")
 TARGET = 1100
@@ -57,11 +58,20 @@ SELECT ?item ?links WHERE {
 
 
 def in_batches(ids, fetch):
+    """Запрос пачками по BATCH. Скачанные пачки сохраняются в CACHE: после сбоя
+    повторный запуск продолжает с места остановки."""
+    cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
     result = {} if fetch is not ff.animated else set()
     for start in range(0, len(ids), BATCH):
-        part = fetch(ids[start:start + BATCH])
+        batch = ids[start:start + BATCH]
+        key = f"{fetch.__name__}:{batch[0]}:{len(batch)}"
+        if key not in cache:
+            part = fetch(batch)
+            cache[key] = list(part) if isinstance(part, set) else part
+            CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+            time.sleep(1)
+        part = cache[key]
         result.update(part)
-        time.sleep(1)
         print(f"  {fetch.__name__}: {min(start + BATCH, len(ids))} из {len(ids)}",
               end="\r")
     print()

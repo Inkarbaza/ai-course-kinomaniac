@@ -30,6 +30,10 @@ OUT = Path("films_big.json")
 FIELDS = {"id": str, "title": str, "year": int, "minutes": int, "genres": list,
           "countries": list, "languages": list, "description": str,
           "source": str}
+# Фильмы films.json, которые в Wikidata записаны под другим названием или годом:
+# QID → id в films.json. Второй раз в каталог они не добавляются.
+SAME = {"Q4439869": "kz-02",   # «Старик» = «Шал»
+        "Q3719600": "kz-03"}   # «Жаужурек мын бала» = «Жаужүрек мың бала»
 
 
 def load(path):
@@ -58,7 +62,7 @@ def main():
     number = 0
     for film in load(WIKIDATA):
         text = descriptions.get(film["qid"])
-        if not text:
+        if not text or film["qid"] in SAME:
             continue
         number += 1
         films.append({

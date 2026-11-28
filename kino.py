@@ -3,6 +3,7 @@
     uv run kino.py "комедия для вечера с друзьями, без ужасов"
     uv run kino.py "қазақша отбасылық фильм" --local
     uv run kino.py "мультфильм до полутора часов" --model gemini-3.5-flash-lite
+    uv run kino.py "фильм про ограбление банка" --big
 
 Подбор идёт в два вызова модели:
 1. filters: модель разбирает запрос в условия Filters (длительность, годы, языки,
@@ -12,6 +13,10 @@
    длительность и описание печатает из каталога. От модели берётся только
    причина выбора (why).
 Каждый вызов пишется в calls.jsonl с пометкой step.
+
+Для большого каталога films_big.json (флаг --big) условия разбирает не модель,
+а правила: candidates() отбирает 30 фильмов без вызова модели (search.py), и
+модель выбирает только среди них (pick_big).
 """
 
 import json
@@ -32,6 +37,7 @@ LOCAL_MODEL = "qwen3.5:4b"
 LOCAL_URL = "http://127.0.0.1:11434/v1"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
 CATALOG = Path("films.json")
+BIG_CATALOG = Path("films_big.json")
 JOURNAL = Path("calls.jsonl")
 LIMIT = 2000
 MAX_PICKS = 3
@@ -405,17 +411,21 @@ def main():
     if "--model" in args:
         model = args[args.index("--model") + 1]
         args.remove(model)
-    words = [a for a in args if a not in ("--local", "--model")]
+    words = [a for a in args if a not in ("--local", "--model", "--big")]
     if not words:
-        print('Запуск: uv run kino.py "запрос" [--local] [--model ИМЯ]')
+        print('Запуск: uv run kino.py "запрос" [--local] [--model ИМЯ] [--big]')
         return
     try:
         client = client_for(model)
     except openai.OpenAIError as error:
         print(error)
         return
-    films = json.loads(CATALOG.read_text(encoding="utf-8"))
-    pick(client, model, " ".join(words), films)
+    if "--big" in args:
+        films = json.loads(BIG_CATALOG.read_text(encoding="utf-8"))
+        pick_big(client, model, " ".join(words), films)
+    else:
+        films = json.loads(CATALOG.read_text(encoding="utf-8"))
+        pick(client, model, " ".join(words), films)
 
 
 if __name__ == "__main__":
