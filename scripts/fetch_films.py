@@ -13,6 +13,8 @@ scripts/describe_films.py, а films.json собирает scripts/build_catalog.
 import json
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -122,12 +124,19 @@ COUNTRIES = {
 UNITS = {"Q7727": 1, "Q11574": 1 / 60, "Q25235": 60}
 
 
-def sparql(query):
+def sparql(query, tries=6):
+    """Запрос к Wikidata. На 429 сервер просит подождать (Retry-After)."""
     url = ENDPOINT + "?" + urllib.parse.urlencode({"query": query,
                                                    "format": "json"})
-    request = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(request, timeout=120) as answer:
-        return json.load(answer)["results"]["bindings"]
+    for attempt in range(tries):
+        try:
+            request = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(request, timeout=120) as answer:
+                return json.load(answer)["results"]["bindings"]
+        except urllib.error.HTTPError as error:
+            if error.code not in (429, 503) or attempt == tries - 1:
+                raise
+            time.sleep(int(error.headers.get("Retry-After") or 30))
 
 
 def qid(binding):

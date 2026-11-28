@@ -280,13 +280,56 @@ def read_filters(client, model, query, films):
 def pick(client, model, query, films):
     """Подбор до трёх фильмов из films. Возвращает (outcome, ids показанных)."""
     query = clean(query)
-    by_id = {str(film["id"]): film for film in films}
     filters = read_filters(client, model, query, films)
-    candidates = [film for film in films if matches(film, filters)]
-    allowed = {str(film["id"]) for film in candidates}
-    request = short_request(candidates, query)
-    context = {"step": "choice", "filters": active(filters) or None,
-               "candidates": len(candidates)}
+    shortlist = [film for film in films if matches(film, filters)]
+    return choose(client, model, query, films, shortlist,
+                  {"step": "choice", "filters": active(filters) or None})
+
+
+def candidates(query, films, k=30):
+    """До k id фильмов под запрос без языковой модели.
+
+    Жёсткие условия (длительность, годы, язык, исключённые жанры) отсекают
+    фильмы, нужный жанр только поднимает фильм выше: жанры в данных неполные.
+    Если под условия не подходит ничего, они ослабляются, чтобы модель могла
+    сама ответить, что подходящего нет. Ранжирует TF-IDF по тексту фильма.
+    """
+    import search  # scikit-learn нужен только здесь, остальной код без него
+
+    query = clean(query)
+    found = search.conditions(query, vocabulary(films)[1])
+    hard = Filters(**{**found, "must_genres": None})
+    pool = [n for n, film in enumerate(films) if matches(film, hard)]
+    if not pool:
+        loose = Filters(exclude_genres=found["exclude_genres"])
+        pool = [n for n, film in enumerate(films) if matches(film, loose)]
+    if not pool:
+        pool = list(range(len(films)))
+    return search.rank(query, films, pool, k, found["must_genres"])
+
+
+def pick_big(client, model, query, films, k=30):
+    """Подбор из большого каталога: модели уходят только k кандидатов."""
+    query = clean(query)
+    ids = {str(i) for i in candidates(query, films, k)}
+    shortlist = [film for film in films if str(film["id"]) in ids]
+    return choose(client, model, query, films, shortlist,
+                  {"step": "choice", "mode": "big"})
+
+
+def pick_all(client, model, query, films):
+    """Тот же выбор, но модели уходит весь каталог: для сравнения с pick_big."""
+    query = clean(query)
+    return choose(client, model, query, films, films,
+                  {"step": "choice", "mode": "whole"})
+
+
+def choose(client, model, query, films, shortlist, context):
+    """Выбор моделью среди shortlist и проверка ответа по всему каталогу films."""
+    by_id = {str(film["id"]): film for film in films}
+    allowed = {str(film["id"]) for film in shortlist}
+    request = short_request(shortlist, query)
+    context = {**context, "candidates": len(shortlist)}
     started = time.time()
 
     def finish(outcome, message, completion=None, **fields):
@@ -294,7 +337,7 @@ def pick(client, model, query, films):
         log(model, request, outcome, started, completion, **context, **fields)
         return outcome, []
 
-    if not candidates:
+    if not shortlist:
         return finish("no_match", "Под условия запроса в каталоге ничего не подходит")
 
     try:
@@ -302,7 +345,7 @@ def pick(client, model, query, films):
             model=model,
             messages=[
                 {"role": "system", "content": INSTRUCTIONS},
-                {"role": "user", "content": prompt(candidates, query)},
+                {"role": "user", "content": prompt(shortlist, query)},
             ],
             response_format=Choice,
             **options(model),
@@ -337,7 +380,7 @@ def pick(client, model, query, films):
         return finish("invalid", "Модель предложила фильм не из каталога, "
                       "ответ отклонён", completion, rejected=rejected)
 
-    # Фильм из каталога, но не подходящий под условия запроса, отбрасывается
+    # Фильм из каталога, но не из отобранных под запрос, отбрасывается
     violations = list(dict.fromkeys(p.film_id for p in choice.picks
                                     if p.film_id not in allowed))
     # Повторы убираются, порядок модели сохраняется, показывается не больше трёх
