@@ -42,9 +42,10 @@ OPTIONS = {"reasoning_effort": "none", "max_completion_tokens": LIMIT}
 MODELS = {
     "gpt-6-luna": {"price": (0.10, 0.50), "options": OPTIONS},
     "gpt-6-astra": {"price": (10.00, 50.00), "options": OPTIONS},
-    # У Gemini нет reasoning_effort="none", самое низкое значение minimal
+    # У Gemini нет reasoning_effort="none", самое низкое значение minimal.
+    # Бесплатный тариф ограничивает частоту запросов: SDK повторяет вызов после 429.
     "gemini-3.5-flash-lite": {"url": GEMINI_URL, "key": "GEMINI_API_KEY",
-                              "price": (0.30, 2.50),
+                              "price": (0.30, 2.50), "retries": 6,
                               "options": {"reasoning_effort": "minimal",
                                           "max_completion_tokens": LIMIT}},
     LOCAL_MODEL: {"url": LOCAL_URL, "price": (0, 0), "options": OPTIONS},
@@ -136,7 +137,8 @@ def client_for(model):
     key = os.environ.get(key_name)
     if not key:
         raise openai.OpenAIError(f"Нет ключа {key_name}: впишите его в .env")
-    return OpenAI(base_url=spec.get("url"), api_key=key)
+    return OpenAI(base_url=spec.get("url"), api_key=key,
+                  max_retries=spec.get("retries", 2))
 
 
 def options(model):

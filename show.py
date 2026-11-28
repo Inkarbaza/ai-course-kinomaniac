@@ -2,6 +2,10 @@
 
     uv run show.py        последние 10 вызовов и итог по всему журналу
     uv run show.py all    все вызовы
+
+Один запрос пользователя это один или два вызова модели: step filters (разбор
+условий) и step choice (выбор фильмов). Строки без step записаны до появления
+фильтров, в них только выбор. Запросы считаются по строкам выбора.
 """
 
 import json
@@ -19,40 +23,47 @@ def cached(usage):
     return details.get("cached_tokens") or 0
 
 
+def is_request(row):
+    return row.get("step", "choice") == "choice"
+
+
 def table(rows):
-    print(f"{'время':19}  {'модель':11}  {'исход':13}  {'вход':>6}  {'кэш':>6}  "
-          f"{'выход':>5}  {'сек':>5}  {'$':>8}")
+    print(f"{'время':19}  {'модель':21}  {'шаг':7}  {'исход':13}  {'вход':>6}  "
+          f"{'кэш':>6}  {'выход':>5}  {'сек':>5}  {'$':>8}")
     for row in rows:
         usage = row.get("usage") or {}
-        print(f"{row.get('time', ''):19}  {row.get('model', ''):11}  "
-              f"{row.get('outcome', ''):13}  {usage.get('prompt_tokens', 0):>6}  "
-              f"{cached(usage):>6}  {usage.get('completion_tokens', 0):>5}  "
-              f"{row.get('seconds', 0):>5}  {row.get('usd', 0):>8.5f}")
+        print(f"{row.get('time', ''):19}  {row.get('model', ''):21}  "
+              f"{row.get('step', ''):7}  {row.get('outcome', ''):13}  "
+              f"{usage.get('prompt_tokens', 0):>6}  {cached(usage):>6}  "
+              f"{usage.get('completion_tokens', 0):>5}  {row.get('seconds', 0):>5}  "
+              f"{row.get('usd', 0):>8.5f}")
 
 
 def summary(rows):
-    outcomes = Counter(row.get("outcome") for row in rows)
+    requests = [row for row in rows if is_request(row)]
+    outcomes = Counter(row.get("outcome") for row in requests)
     usages = [row.get("usage") or {} for row in rows]
-    rejected = sum(len(row.get("rejected") or []) for row in rows)
     print()
-    print(f"Вызовов: {len(rows)} ("
-          + ", ".join(f"{name} {n}" for name, n in outcomes.most_common()) + ")")
+    print(f"Запросов: {len(requests)} ("
+          + ", ".join(f"{name} {n}" for name, n in outcomes.most_common())
+          + f"), вызовов модели: {len(rows)}")
     print(f"Токенов: вход {sum(u.get('prompt_tokens', 0) for u in usages)} "
           f"(из кэша {sum(cached(u) for u in usages)}), "
           f"выход {sum(u.get('completion_tokens', 0) for u in usages)}")
-    print(f"Отклонено чужих id: {rejected}")
+    print(f"Отклонено чужих id: {sum(len(r.get('rejected') or []) for r in rows)}, "
+          f"отброшено нарушений условий: "
+          f"{sum(len(r.get('violations') or []) for r in rows)}")
     print(f"Стоимость всего журнала: ${sum(row.get('usd') or 0 for row in rows):.4f}")
-    # Средняя цена одного запроса по каждой модели, только вызовы с токенами
+    # Средняя цена и время одного запроса (оба шага) по каждой модели
     for model in sorted({row.get("model") for row in rows}):
-        priced = [row for row in rows if row.get("model") == model
-                  and row.get("usage")]
-        if not priced:
+        mine = [row for row in rows if row.get("model") == model]
+        n = sum(is_request(row) for row in mine)
+        if not n:
             continue
-        one = sum(row.get("usd") or 0 for row in priced) / len(priced)
-        avg_in = sum(row["usage"]["prompt_tokens"] for row in priced) / len(priced)
-        seconds = sum(row.get("seconds", 0) for row in priced) / len(priced)
-        print(f"{model}: один запрос ${one:.5f} (вход {avg_in:.0f} токенов, "
-              f"{seconds:.1f} с), 1000 запросов ${one * 1000:.2f}")
+        one = sum(row.get("usd") or 0 for row in mine) / n
+        seconds = sum(row.get("seconds", 0) for row in mine) / n
+        print(f"{model}: запросов {n}, один запрос ${one:.5f} ({seconds:.1f} с), "
+              f"1000 запросов ${one * 1000:.2f}")
 
 
 def main():

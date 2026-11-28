@@ -16,8 +16,6 @@ import sys
 from pathlib import Path
 
 import openai
-from dotenv import load_dotenv
-from openai import OpenAI
 from pydantic import BaseModel
 
 import kino
@@ -47,12 +45,8 @@ def sample(films):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    if "--local" in sys.argv:
-        client = OpenAI(base_url=kino.LOCAL_URL, api_key="ollama")
-        model = kino.LOCAL_MODEL
-    else:
-        load_dotenv()
-        client, model = OpenAI(), kino.MODEL
+    model = kino.LOCAL_MODEL if "--local" in sys.argv else kino.MODEL
+    client = kino.client_for(model)
     films = sample(json.loads(kino.CATALOG.read_text(encoding="utf-8")))
     titles = "\n".join(f["title"] for f in films)
     try:
