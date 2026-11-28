@@ -1,0 +1,17 @@
+# Тесты на каждый push и pull request. Модель подменяет заглушка, ключи не нужны.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Окружение из uv.lock
+        run: uv sync --frozen
+      - name: Тесты
+        run: uv run pytest -q
