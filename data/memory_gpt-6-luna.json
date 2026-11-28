@@ -1,0 +1,125 @@
+{
+ "model": "gpt-6-luna",
+ "rows": [
+  {
+   "title": "Шал",
+   "catalog": [
+    2012,
+    102
+   ],
+   "model": [
+    2012,
+    102
+   ],
+   "kazakh": true
+  },
+  {
+   "title": "Монгол",
+   "catalog": [
+    2007,
+    120
+   ],
+   "model": [
+    2007,
+    126
+   ],
+   "kazakh": true
+  },
+  {
+   "title": "Аманат",
+   "catalog": [
+    2016,
+    127
+   ],
+   "model": [
+    2022,
+    100
+   ],
+   "kazakh": true
+  },
+  {
+   "title": "Айка",
+   "catalog": [
+    2018,
+    114
+   ],
+   "model": [
+    2018,
+    100
+   ],
+   "kazakh": true
+  },
+  {
+   "title": "Күлпәш",
+   "catalog": [
+    2026,
+    92
+   ],
+   "model": [
+    2019,
+    92
+   ],
+   "kazakh": true
+  },
+  {
+   "title": "Вверх",
+   "catalog": [
+    2009,
+    96
+   ],
+   "model": [
+    2009,
+    96
+   ],
+   "kazakh": false
+  },
+  {
+   "title": "Безумный Макс: Дорога ярости",
+   "catalog": [
+    2015,
+    120
+   ],
+   "model": [
+    2015,
+    120
+   ],
+   "kazakh": false
+  },
+  {
+   "title": "Брат",
+   "catalog": [
+    1997,
+    95
+   ],
+   "model": [
+    1997,
+    96
+   ],
+   "kazakh": false
+  },
+  {
+   "title": "Ла-Ла Ленд",
+   "catalog": [
+    2016,
+    128
+   ],
+   "model": [
+    2016,
+    128
+   ],
+   "kazakh": false
+  },
+  {
+   "title": "Тихое место",
+   "catalog": [
+    2018,
+    90
+   ],
+   "model": [
+    2018,
+    90
+   ],
+   "kazakh": false
+  }
+ ]
+}
