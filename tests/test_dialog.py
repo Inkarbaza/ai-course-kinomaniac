@@ -110,6 +110,21 @@ def test_several_titles_in_quotes():
     assert "«Брат»" in reply and "«Брат 2»" in reply
 
 
+@pytest.mark.xfail(strict=True, reason="название перед глаголом пока не разбирается")
+@pytest.mark.parametrize("text, film", [
+    ("Шалды көрдім", "d-4"),            # казахский: окончание -ды, глагол в конце
+    ("Тюльпанды көргенмін", "d-5"),
+    ("брат 2-ні көріп қойдым", "d-2"),
+    ("Брат уже смотрел", "d-1"),        # русский с обратным порядком слов
+])
+def test_watched_title_before_verb(text, film):
+    """Название перед глаголом, в том числе с казахским падежным окончанием."""
+    chat, fake = talk()
+    chat.handle(text)
+    assert chat.excluded == {film}
+    assert fake.calls == []
+
+
 def test_unknown_title_reported():
     """Фильма из сообщения нет в каталоге: бот так и отвечает, подбора нет."""
     chat, fake = talk()
